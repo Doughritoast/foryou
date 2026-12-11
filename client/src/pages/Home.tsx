@@ -15,6 +15,7 @@ const choices: { value: Choice; label: string; emoji: string }[] = [
 const choiceLabels: Record<Choice, string> = { yes: "I feel it too", maybe: "Hmm let me think", no: "Thank you for telling me! :>" };
 
 export default function Home() {
+  const [activePage, setActivePage] = useState<0 | 1 | 2>(0);
   const [opened, setOpened] = useState(false);
   const [read, setRead] = useState(false);
   const [choice, setChoice] = useState<Choice | null>(null);
@@ -25,6 +26,11 @@ export default function Home() {
   const currentUser = trpc.auth.me.useQuery();
   const submit = trpc.confession.submit.useMutation();
   const inbox = trpc.confession.inbox.useQuery(undefined, { enabled: ownerMode && showInbox });
+
+  const goToPage = (nextPage: 0 | 1 | 2) => {
+    setActivePage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const submitResponse = async () => {
     if (!choice) { toast.error("Choose a response first."); return; }
@@ -45,11 +51,11 @@ export default function Home() {
   return (
     <main className="site-shell">
       <header className="topbar">
-        <a className="brand" href="#top"><span className="brand-mark">✳</span><span>dear note</span></a>
+      <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); setOpened(false); setRead(false); goToPage(0); }}><span className="brand-mark">✳</span><span>dear note</span></a>
         <button className="quiet-button" onClick={ownerLogin}><LockKeyhole size={15} /> Owner inbox</button>
       </header>
 
-      <section className="hero" id="top">
+      <section className="page hero" id="top" hidden={activePage !== 0}>
         <div className="hero-copy">
           <p className="eyebrow"><span /> a little note for you</p>
           <h1>For my favorite<br /><em>person 💙</em></h1>
@@ -57,7 +63,7 @@ export default function Home() {
           <p className="lede">A quiet bouquet, a custom note, and one honest question.</p>
         </div>
         <div className="hero-art" aria-label="The blue bouquet from the note">
-          <button className={`reference-bouquet ${opened ? "is-opened" : ""}`} onClick={() => { setOpened(true); setTimeout(() => setRead(true), 700); }} aria-label="Tap the bouquet to open the note">
+          <button className={`reference-bouquet ${opened ? "is-opened" : ""}`} onClick={() => { setOpened(true); goToPage(1); setTimeout(() => setRead(true), 700); }} aria-label="Tap the bouquet to open the note">
             <svg viewBox="0 0 240 270" width="320" aria-hidden="true">
               <defs><ellipse id="e" cy="-18" rx="12" ry="18" /><g id="r"><use href="#e" /><use href="#e" transform="rotate(60)" /><use href="#e" transform="rotate(120)" /><use href="#e" transform="rotate(180)" /><use href="#e" transform="rotate(240)" /><use href="#e" transform="rotate(300)" /></g><g id="f"><use href="#r" fill="currentColor" stroke="#fff" strokeWidth="1.5" /><use href="#r" fill="#cfe0ff" transform="rotate(30) scale(.55)" /><circle r="7" fill="#ffe58a" /></g></defs>
               <g className="sway"><g fill="#4fa37c"><ellipse cx="45" cy="125" rx="32" ry="11" transform="rotate(30 45 125)" /><ellipse cx="195" cy="125" rx="32" ry="11" transform="rotate(-30 195 125)" /><ellipse cx="80" cy="45" rx="11" ry="28" transform="rotate(-35 80 45)" /><ellipse cx="162" cy="45" rx="11" ry="28" transform="rotate(35 162 45)" /></g>
@@ -73,7 +79,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`note-section ${opened ? "is-open" : ""}`} id="note">
+      <section className={`page note-section ${opened ? "is-open" : ""}`} id="note" hidden={activePage !== 1}>
         <div className="section-kicker">02 / a note from the heart</div>
         <div className={`paper-card ${read ? "paper-visible" : ""}`}>
           <div className="paper-pin">✳</div>
@@ -83,10 +89,11 @@ export default function Home() {
           <p>And somewhere along the way, you became the person I look for first. This note is my small and honest way of saying it.</p>
           <p className="highlight-line">I LIKE YOUUUU more than a friend.</p>
           <div className="signature">— someone who hopes this makes you smile <span>♡</span></div>
+          <button className="page-next" onClick={() => goToPage(2)}>Continue to your turn <span>→</span></button>
         </div>
       </section>
 
-      <section className="response-section" id="reply">
+      <section className="page response-section" id="reply" hidden={activePage !== 2}>
         <div className="response-intro"><div className="section-kicker">03 / your turn</div></div>
         <div className="response-card">
           <div className="choice-grid">{choices.map(item => <button key={item.value} className={`choice ${choice === item.value ? "selected" : ""}`} onClick={() => setChoice(item.value)}><span>{item.emoji}</span>{item.label}</button>)}</div>
@@ -101,7 +108,7 @@ export default function Home() {
         {!inbox.data ? <div className="inbox-empty"><Mail size={23} /><p>Sign in as the page owner to see saved replies.</p><button className="outline-button" onClick={ownerLogin}>Sign in to view</button></div> : inbox.data.length === 0 ? <div className="inbox-empty"><Mail size={23} /><p>No answers yet. Give them time.</p></div> : <div className="inbox-list">{inbox.data.map(reply => <article key={reply.id}><div className="reply-top"><strong>{reply.senderName || "Anonymous"}</strong><span>{new Date(reply.createdAt).toLocaleDateString()}</span></div><p className="reply-choice">{choiceLabels[reply.choice as Choice]} {reply.wantsReply ? "· open to a reply" : ""}</p>{reply.message && <p className="reply-message">“{reply.message}”</p>}</article>)}</div>}
       </section>
 
-      <footer><span>made with a little courage</span><span>dear note <span className="footer-heart">♡</span></span><button onClick={() => { setOpened(false); setRead(false); document.getElementById("top")?.scrollIntoView({ behavior: "smooth" }); }}><RotateCcw size={13} /> start over</button></footer>
+      <footer className="page page-footer" hidden={activePage !== 2}><span>made with a little courage</span><span>dear note <span className="footer-heart">♡</span></span><button onClick={() => { setOpened(false); setRead(false); goToPage(0); }}><RotateCcw size={13} /> start over</button></footer>
     </main>
   );
 }

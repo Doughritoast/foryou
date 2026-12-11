@@ -4,6 +4,7 @@
 
 :root { font-family: 'DM Sans', sans-serif; color: #263129; background: #f5f1e9; font-synthesis: none; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; background: #f5f1e9; }
 button, input, textarea { font: inherit; }
@@ -142,3 +143,4 @@ footer { max-width:640px; border-color:#496aa5; color:#8da8d5; background:#101f4
 .response-card { max-width:430px; margin:0 auto; }
 
 .peek-note { margin:13px 0 0; text-align:center; color:#8da8d5; font-family:'DM Sans',sans-serif; font-style:normal; font-size:11px; line-height:1.45; letter-spacing:.01em; }
+.page-next { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:30px; padding:12px 16px; border:1px solid #496aa5; background:transparent; color:#9fc2ff; font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:.03em; transition:background .2s, border-color .2s, transform .2s; }.page-next:hover { background:#203665; border-color:#9fc2ff; transform:translateY(-2px); }.page-next span { font-size:16px; line-height:1; }
