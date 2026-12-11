@@ -12,7 +12,7 @@ const choices: { value: Choice; label: string; emoji: string }[] = [
   { value: "no", label: "Thank you for telling me", emoji: "✦" },
 ];
 
-const choiceLabels: Record<Choice, string> = { yes: "I feel it too", maybe: "Let me think", no: "Thank you for telling me" };
+const choiceLabels: Record<Choice, string> = { yes: "I feel it too", maybe: "Hmm let me think", no: "Thank you for telling me! :>" };
 
 export default function Home() {
   const [opened, setOpened] = useState(false);
