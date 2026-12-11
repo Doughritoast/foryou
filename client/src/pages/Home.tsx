@@ -12,7 +12,7 @@ const choices: { value: Choice; label: string; emoji: string }[] = [
   { value: "no", label: "Thank you for telling me", emoji: "✦" },
 ];
 
-const choiceLabels: Record<Choice, string> = { yes: "I feel it too", maybe: "Let me think", no: "Thank you for telling me" };
+const choiceLabels: Record<Choice, string> = { yes: "I feel it too", maybe: "Hmm let me think", no: "Thank you for telling me! :>" };
 
 export default function Home() {
   const [opened, setOpened] = useState(false);
@@ -78,12 +78,10 @@ export default function Home() {
         <div className={`paper-card ${read ? "paper-visible" : ""}`}>
           <div className="paper-pin">✳</div>
           <p className="paper-date">where it all started</p>
-          <h2>Hi, you.</h2>
-          <p>I wanted to write this simply, because the best parts of us have always felt easy: the little conversations, the shared laughs, and the way an ordinary day feels lighter when you are in it.</p>
-          <p>Somewhere along the way, you became the person I look for first. This note is my small, honest way of saying it.</p>
-          <p className="highlight-line">I like you. More than a friend.</p>
-          <p>There’s no perfect way to ask this, so I’ll just be honest:</p>
-          <p className="question">Would you let me take you out sometime?</p>
+          <h2>Hi, CRUSH! :>.</h2>
+          <p>II wanted to write this simply, because I just wanted to let you know that I really appreciate the conversations, the shared laughs when watching anime/movie or playing with owo or sa mga kalokohan, and the way an ordinary day feels lighter when you are in it.  PS. Torpe lang talaga ako HAHAHAHAHAHAHA.</p>
+          <p>And somewhere along the way, you became the person I look for first. This note is my small and honest way of saying it.</p>
+          <p className="highlight-line">I LIKE YOUUUU more than a friend.</p>
           <div className="signature">— someone who hopes this makes you smile <span>♡</span></div>
         </div>
       </section>
